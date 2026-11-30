@@ -1,0 +1,404 @@
+test_actual_weight_wins_when_larger (tests.test_fees.ChargeableWeightTests.test_actual_weight_wins_when_larger) ... ERROR
+test_big_light_parcel_moves_up_a_band (tests.test_fees.ChargeableWeightTests.test_big_light_parcel_moves_up_a_band) ... ERROR
+test_over_30_chargeable_is_refused (tests.test_fees.ChargeableWeightTests.test_over_30_chargeable_is_refused) ... ok
+test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) ... 
+  test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S01] ... ERROR
+  test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S02] ... ERROR
+  test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S03] ... ERROR
+  test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S04] ... ERROR
+  test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S05] ... ERROR
+  test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S06] ... ERROR
+  test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S07] ... ERROR
+  test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S08] ... ERROR
+  test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S09] ... ERROR
+  test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S10] ... ERROR
+  test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S11] ... ERROR
+  test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S12] ... ERROR
+test_volumetric_weight (tests.test_fees.ChargeableWeightTests.test_volumetric_weight) ... ERROR
+test_all_bands_zones_services (tests.test_fees.PolicyTests.test_all_bands_zones_services) ... FAIL
+test_band_limits_are_inclusive (tests.test_fees.PolicyTests.test_band_limits_are_inclusive) ... FAIL
+test_over_30kg_is_refused (tests.test_fees.PolicyTests.test_over_30kg_is_refused) ... ok
+test_rounds_to_the_cent (tests.test_fees.PolicyTests.test_rounds_to_the_cent) ... FAIL
+test_vat_added_once (tests.test_fees.PolicyTests.test_vat_added_once) ... FAIL
+test_worked_example_from_policy (tests.test_fees.PolicyTests.test_worked_example_from_policy) ... FAIL
+test_samples (tests.test_fees.SampleActualWeightTests.test_samples) ... 
+  test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S01] ... FAIL
+  test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S02] ... FAIL
+  test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S03] ... FAIL
+  test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S04] ... FAIL
+  test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S05] ... FAIL
+  test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S06] ... FAIL
+  test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S07] ... FAIL
+  test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S08] ... FAIL
+  test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S09] ... FAIL
+  test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S10] ... FAIL
+  test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S11] ... FAIL
+  test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S12] ... ERROR
+
+======================================================================
+ERROR: test_actual_weight_wins_when_larger (tests.test_fees.ChargeableWeightTests.test_actual_weight_wins_when_larger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 102, in test_actual_weight_wins_when_larger
+    self.assertEqual(fees.chargeable_weight(10.0, 10, 10, 10),
+                     ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'app.legacy.fees' has no attribute 'chargeable_weight'
+
+======================================================================
+ERROR: test_big_light_parcel_moves_up_a_band (tests.test_fees.ChargeableWeightTests.test_big_light_parcel_moves_up_a_band)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 115, in test_big_light_parcel_moves_up_a_band
+    self.assertEqual(fee(1.0, "LOCAL", "ECONOMY", (60, 50, 40)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S01]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 110, in test_samples_with_dimensions
+    self.assertEqual(fee(kg, zone, service, tuple(dims)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S02]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 110, in test_samples_with_dimensions
+    self.assertEqual(fee(kg, zone, service, tuple(dims)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S03]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 110, in test_samples_with_dimensions
+    self.assertEqual(fee(kg, zone, service, tuple(dims)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S04]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 110, in test_samples_with_dimensions
+    self.assertEqual(fee(kg, zone, service, tuple(dims)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S05]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 110, in test_samples_with_dimensions
+    self.assertEqual(fee(kg, zone, service, tuple(dims)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S06]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 110, in test_samples_with_dimensions
+    self.assertEqual(fee(kg, zone, service, tuple(dims)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S07]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 110, in test_samples_with_dimensions
+    self.assertEqual(fee(kg, zone, service, tuple(dims)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S08]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 110, in test_samples_with_dimensions
+    self.assertEqual(fee(kg, zone, service, tuple(dims)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S09]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 110, in test_samples_with_dimensions
+    self.assertEqual(fee(kg, zone, service, tuple(dims)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S10]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 110, in test_samples_with_dimensions
+    self.assertEqual(fee(kg, zone, service, tuple(dims)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S11]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 110, in test_samples_with_dimensions
+    self.assertEqual(fee(kg, zone, service, tuple(dims)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) [S12]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 110, in test_samples_with_dimensions
+    self.assertEqual(fee(kg, zone, service, tuple(dims)),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 33, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service, *dims)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: calculate_fee() takes 3 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_volumetric_weight (tests.test_fees.ChargeableWeightTests.test_volumetric_weight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 98, in test_volumetric_weight
+    self.assertEqual(fees.chargeable_weight(20.0, 60, 50, 40),
+                     ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'app.legacy.fees' has no attribute 'chargeable_weight'
+
+======================================================================
+ERROR: test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S12]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 90, in test_samples
+    self.assertEqual(fee(kg, zone, service),
+                     ~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/tests/test_fees.py", line 32, in fee
+    return Decimal(str(fees.calculate_fee(kg, zone, service)))
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/snap_v1/app/legacy/fees.py", line 18, in calculate_fee
+    fee = TARIFF[band][zone]
+          ~~~~~~^^^^^^
+KeyError: None
+
+======================================================================
+FAIL: test_all_bands_zones_services (tests.test_fees.PolicyTests.test_all_bands_zones_services)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 59, in test_all_bands_zones_services
+    self.assertEqual(fee(kg, zone, service),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, zone, service),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (kg, zone, service))
+                     ^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('86.25') != Decimal('74.75') : (1.0, 'LOCAL', 'ECONOMY')
+
+======================================================================
+FAIL: test_band_limits_are_inclusive (tests.test_fees.PolicyTests.test_band_limits_are_inclusive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 45, in test_band_limits_are_inclusive
+    self.assertEqual(fee(kg, "LOCAL", "ECONOMY"),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, "LOCAL", "ECONOMY"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "%s kg should be band %s" % (kg, band))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('112.69999999999999') != Decimal('74.75') : 2.0 kg should be band A
+
+======================================================================
+FAIL: test_rounds_to_the_cent (tests.test_fees.PolicyTests.test_rounds_to_the_cent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 53, in test_rounds_to_the_cent
+    self.assertEqual(fee(0.8, "LOCAL", "EXPRESS"), Decimal("104.65"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('120.74999999999999') != Decimal('104.65')
+
+======================================================================
+FAIL: test_vat_added_once (tests.test_fees.PolicyTests.test_vat_added_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 50, in test_vat_added_once
+    self.assertEqual(fee(1.0, "LOCAL", "ECONOMY"), Decimal("74.75"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('86.25') != Decimal('74.75')
+
+======================================================================
+FAIL: test_worked_example_from_policy (tests.test_fees.PolicyTests.test_worked_example_from_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 40, in test_worked_example_from_policy
+    self.assertEqual(fee(3, "REGIONAL", "EXPRESS"), Decimal("201.25"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('231.14999999999998') != Decimal('201.25')
+
+======================================================================
+FAIL: test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S01]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 90, in test_samples
+    self.assertEqual(fee(kg, zone, service),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, zone, service))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('86.25') != Decimal('74.75')
+
+======================================================================
+FAIL: test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S02]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 90, in test_samples
+    self.assertEqual(fee(kg, zone, service),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, zone, service))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('231.14999999999998') != Decimal('152.95')
+
+======================================================================
+FAIL: test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S03]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 90, in test_samples
+    self.assertEqual(fee(kg, zone, service),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, zone, service))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('343.84999999999997') != Decimal('218.50')
+
+======================================================================
+FAIL: test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S04]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 90, in test_samples
+    self.assertEqual(fee(kg, zone, service),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, zone, service))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('158.7') != Decimal('138.00')
+
+======================================================================
+FAIL: test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S05]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 90, in test_samples
+    self.assertEqual(fee(kg, zone, service),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, zone, service))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('343.84999999999997') != Decimal('201.25')
+
+======================================================================
+FAIL: test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S06]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 90, in test_samples
+    self.assertEqual(fee(kg, zone, service),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, zone, service))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('713.0') != Decimal('619.85')
+
+======================================================================
+FAIL: test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S07]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 90, in test_samples
+    self.assertEqual(fee(kg, zone, service),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, zone, service))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('120.74999999999999') != Decimal('104.65')
+
+======================================================================
+FAIL: test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S08]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 90, in test_samples
+    self.assertEqual(fee(kg, zone, service),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, zone, service))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('687.6999999999999') != Decimal('442.75')
+
+======================================================================
+FAIL: test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S09]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 90, in test_samples
+    self.assertEqual(fee(kg, zone, service),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, zone, service))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('165.6') != Decimal('143.75')
+
+======================================================================
+FAIL: test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S10]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 90, in test_samples
+    self.assertEqual(fee(kg, zone, service),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, zone, service))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('157.54999999999998') != Decimal('136.85')
+
+======================================================================
+FAIL: test_samples (tests.test_fees.SampleActualWeightTests.test_samples) [S11]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/snap_v1/tests/test_fees.py", line 90, in test_samples
+    self.assertEqual(fee(kg, zone, service),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                     reference(kg, zone, service))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decimal('238.04999999999998') != Decimal('207.00')
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.006s
+
+FAILED (failures=16, errors=16)

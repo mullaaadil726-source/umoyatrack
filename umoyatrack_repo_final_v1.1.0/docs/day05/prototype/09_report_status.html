@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status summary | UmoyaTrack</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="bar"><a class="brand" href="index.html">UmoyaTrack</a><div class="who"><span>Signed in: <strong>admin</strong> (ADMIN)</span><a href="01_login.html">Log out</a></div></div><nav class="main-nav" aria-label="Main"><ul><li><a href="02_capture.html">Capture waybill</a></li><li><a href="04_waybills.html">Waybills</a></li><li><a href="09_report_status.html" aria-current="page">Status summary</a></li><li><a href="10_report_revenue.html">Revenue</a></li><li><a href="11_users.html">Users</a></li></ul></nav></header>
+<main id="main">
+
+<h1>Status summary</h1>
+<form class="card" action="#" method="get"><div class="row"><div class="field" style="margin:0"><label for="d">Date</label><input id="d" type="text" value="2026-11-25"></div><button class="btn" type="submit">Show</button></div></form>
+<div class="card"><h2>Parcels in each status</h2><div aria-hidden="false"><div class="bar-row"><span class="name"><span class="badge st-REGISTERED">REGISTERED</span></span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="display:block;width:40%"></span></span><span class="count">2</span></div><div class="bar-row"><span class="name"><span class="badge st-COLLECTED">COLLECTED</span></span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="display:block;width:20%"></span></span><span class="count">1</span></div><div class="bar-row"><span class="name"><span class="badge st-IN_TRANSIT">IN_TRANSIT</span></span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="display:block;width:20%"></span></span><span class="count">1</span></div><div class="bar-row"><span class="name"><span class="badge st-OUT_FOR_DELIVERY">OUT_FOR_DELIVERY</span></span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="display:block;width:20%"></span></span><span class="count">1</span></div><div class="bar-row"><span class="name"><span class="badge st-FAILED_ATTEMPT">FAILED_ATTEMPT</span></span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="display:block;width:20%"></span></span><span class="count">1</span></div><div class="bar-row"><span class="name"><span class="badge st-DELIVERED">DELIVERED</span></span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="display:block;width:100%"></span></span><span class="count">5</span></div><div class="bar-row"><span class="name"><span class="badge st-RETURNED_TO_SENDER">RETURNED_TO_SENDER</span></span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="display:block;width:20%"></span></span><span class="count">1</span></div></div></div>
+<table class="data"><caption>Same figures as a table</caption><thead><tr><th scope="col">Status</th><th scope="col" class="num">Parcels</th></tr></thead><tbody><tr><td data-label="Status"><span class="badge st-REGISTERED">REGISTERED</span></td><td class="num" data-label="Parcels">2</td></tr><tr><td data-label="Status"><span class="badge st-COLLECTED">COLLECTED</span></td><td class="num" data-label="Parcels">1</td></tr><tr><td data-label="Status"><span class="badge st-IN_TRANSIT">IN_TRANSIT</span></td><td class="num" data-label="Parcels">1</td></tr><tr><td data-label="Status"><span class="badge st-OUT_FOR_DELIVERY">OUT_FOR_DELIVERY</span></td><td class="num" data-label="Parcels">1</td></tr><tr><td data-label="Status"><span class="badge st-FAILED_ATTEMPT">FAILED_ATTEMPT</span></td><td class="num" data-label="Parcels">1</td></tr><tr><td data-label="Status"><span class="badge st-DELIVERED">DELIVERED</span></td><td class="num" data-label="Parcels">5</td></tr><tr><td data-label="Status"><span class="badge st-RETURNED_TO_SENDER">RETURNED_TO_SENDER</span></td><td class="num" data-label="Parcels">1</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td class="num" data-label="Parcels"><strong>12</strong></td></tr></tfoot></table>
+</main>
+<footer>Umoya Express Couriers (Pty) Ltd &middot; UmoyaTrack prototype with fictional sample data</footer>
+</body>
+</html>

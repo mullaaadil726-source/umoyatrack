@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture waybill | UmoyaTrack</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="bar"><a class="brand" href="index.html">UmoyaTrack</a><div class="who"><span>Signed in: <strong>clerk01</strong> (CLERK)</span><a href="01_login.html">Log out</a></div></div><nav class="main-nav" aria-label="Main"><ul><li><a href="02_capture.html" aria-current="page">Capture waybill</a></li><li><a href="04_waybills.html">Waybills</a></li></ul></nav></header>
+<main id="main">
+
+<h1>Capture waybill</h1>
+<p class="lead">Fields marked <span class="req">*</span> are required. The waybill number is created automatically when you save.</p>
+<form action="03_capture_saved.html" method="get">
+<div class="grid cols-2">
+<div class="card">
+ <h2>Sender and recipient</h2>
+ <div class="field"><label for="customer">Customer <span class="req">*</span></label>
+  <select id="customer" name="customer"><option>C004 Thekwini Craft Collective</option><option>C001 Siyakhula Pharmacy Supplies</option><option>C002 Ocean View Books</option><option>C003 Mkhize Auto Spares</option><option>C005 Amajuba Medical Distributors</option></select></div>
+ <div class="field"><label for="rname">Recipient name <span class="req">*</span></label><input id="rname" type="text" value="C. Williams" autocomplete="off"></div>
+ <div class="field"><label for="rphone">Recipient phone <span class="req">*</span></label><input id="rphone" type="tel" value="031 555 0208" autocomplete="off"></div>
+ <div class="field"><label for="raddr">Delivery address <span class="req">*</span></label><textarea id="raddr">58 Demo Road, Gqeberha</textarea></div>
+ <div class="field"><label for="town">Destination town <span class="req">*</span></label><input id="town" type="text" value="Gqeberha"></div>
+</div>
+<div class="card">
+ <h2>Parcel</h2>
+ <fieldset><span class="legend" id="zone-l">Zone <span class="req">*</span></span>
+  <div class="choice" role="radiogroup" aria-labelledby="zone-l">
+   <label><input type="radio" name="zone" value="LOCAL"> Local</label>
+   <label><input type="radio" name="zone" value="REGIONAL"> Regional</label>
+   <label><input type="radio" name="zone" value="NATIONAL" checked> National</label></div>
+  <p class="hint">Local: within eThekwini. Regional: rest of KwaZulu-Natal. National: outside KwaZulu-Natal.</p></fieldset>
+ <fieldset><span class="legend" id="svc-l">Service <span class="req">*</span></span>
+  <div class="choice" role="radiogroup" aria-labelledby="svc-l">
+   <label><input type="radio" name="service" value="ECONOMY" checked> Economy</label>
+   <label><input type="radio" name="service" value="EXPRESS"> Express (+40%)</label></div></fieldset>
+ <div class="field"><label for="kg">Weight in kg <span class="req">*</span></label><input id="kg" type="number" inputmode="decimal" step="0.1" value="20.0">
+  <p class="hint">Maximum 30 kg.</p></div>
+ <fieldset><span class="legend" id="dim-l">Size in cm (length, width, height) <span class="req">*</span></span>
+  <div class="dims" role="group" aria-labelledby="dim-l">
+   <div><label class="hint" for="len">Length</label><input id="len" type="number" inputmode="decimal" value="60"></div>
+   <div><label class="hint" for="wid">Width</label><input id="wid" type="number" inputmode="decimal" value="50"></div>
+   <div><label class="hint" for="hei">Height</label><input id="hei" type="number" inputmode="decimal" value="40"></div></div></fieldset>
+ <button class="btn btn-secondary btn-block" type="button">Calculate fee</button>
+</div></div>
+<div class="card" aria-live="polite">
+ <h2>Fee (includes 15% VAT)</h2>
+ <div class="fee">
+  <div class="line"><span>Weight band D (over 10 kg up to 20 kg), National</span><span>R385.00</span></div>
+  <div class="line"><span>Express surcharge</span><span>none</span></div>
+  <div class="line"><span>VAT 15%</span><span>R57.75</span></div>
+  <div class="line total"><span>Total</span><span>R442.75</span></div>
+ </div>
+ <p class="hint">Check the fee with the customer before saving.</p>
+ <div class="row"><button class="btn btn-block" type="submit">Save waybill</button><a class="btn btn-secondary btn-block" href="04_waybills.html">Cancel</a></div>
+</div>
+</form>
+</main>
+<footer>Umoya Express Couriers (Pty) Ltd &middot; UmoyaTrack prototype with fictional sample data</footer>
+</body>
+</html>

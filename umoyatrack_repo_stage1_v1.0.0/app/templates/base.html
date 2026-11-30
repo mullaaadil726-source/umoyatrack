@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} | UmoyaTrack</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="bar">
+<a class="brand" href="{{ url_for('auth.index') }}">UmoyaTrack</a>
+<div class="who">
+{% if current_user %}
+<span>Signed in: <strong>{{ current_user.username }}</strong> ({{ current_user.role }})</span>
+<form action="{{ url_for('auth.logout') }}" method="post" style="display:inline">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="btn btn-secondary" style="min-height:36px;padding:4px 12px" type="submit">Log out</button></form>
+{% else %}<a href="{{ url_for('auth.login') }}">Staff login</a>{% endif %}
+</div></div>
+{% if current_user and current_user.role in ('CLERK', 'ADMIN') %}
+<nav class="main-nav" aria-label="Main"><ul>
+<li><a href="{{ url_for('waybills.capture') }}"{% if request.endpoint == 'waybills.capture' %} aria-current="page"{% endif %}>Capture waybill</a></li>
+<li><a href="{{ url_for('waybills.listing') }}"{% if request.endpoint == 'waybills.listing' %} aria-current="page"{% endif %}>Waybills</a></li>
+{% if current_user.role == 'ADMIN' %}
+<li><a href="{{ url_for('reports.status') }}"{% if request.endpoint == 'reports.status' %} aria-current="page"{% endif %}>Status summary</a></li>
+<li><a href="{{ url_for('reports.revenue') }}"{% if request.endpoint == 'reports.revenue' %} aria-current="page"{% endif %}>Revenue</a></li>
+<li><a href="{{ url_for('admin.customers') }}"{% if request.endpoint == 'admin.customers' %} aria-current="page"{% endif %}>Customers</a></li>
+<li><a href="{{ url_for('admin.users') }}"{% if request.endpoint == 'admin.users' %} aria-current="page"{% endif %}>Users</a></li>
+{% endif %}
+</ul></nav>
+{% endif %}
+</header>
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer>Umoya Express Couriers (Pty) Ltd &middot; UmoyaTrack v1.0.0</footer>
+</body>
+</html>

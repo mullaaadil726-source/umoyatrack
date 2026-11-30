@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}
+{% block title %}Waybill saved{% endblock %}
+{% block content %}
+<div class="alert alert-ok" role="status"><strong>Saved:</strong> the waybill was created.</div>
+<h1>Waybill {{ w.waybill_number }}</h1>
+<div class="grid cols-2">
+<div class="card"><h2>Confirmation</h2>
+<dl class="kv"><dt>Waybill number</dt><dd><strong>{{ w.waybill_number }}</strong></dd><dt>Customer</dt><dd>{{ w.company_name }}</dd><dt>Destination</dt><dd>{{ w.destination_town }}</dd><dt>Service</dt><dd>{{ w.zone_code.title() }}, {{ w.service_code.title() }}, {{ w.actual_kg }} kg</dd><dt>Fee (incl. VAT)</dt><dd><strong>{{ w.fee_cents | money }}</strong></dd><dt>Status</dt><dd>{{ badge(w.current_status) }}</dd></dl></div>
+<div class="card"><h2>What next?</h2><p>Give the waybill number to the customer, then assign a driver.</p>
+<div class="row"><a class="btn btn-block" href="{{ url_for('waybills.detail', number=w.waybill_number) }}">Assign a driver</a>
+<a class="btn btn-secondary btn-block" href="{{ url_for('waybills.capture') }}">Capture another</a></div></div></div>
+{% endblock %}

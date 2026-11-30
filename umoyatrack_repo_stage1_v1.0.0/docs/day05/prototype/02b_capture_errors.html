@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture waybill: errors | UmoyaTrack</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="bar"><a class="brand" href="index.html">UmoyaTrack</a><div class="who"><span>Signed in: <strong>clerk01</strong> (CLERK)</span><a href="01_login.html">Log out</a></div></div><nav class="main-nav" aria-label="Main"><ul><li><a href="02_capture.html" aria-current="page">Capture waybill</a></li><li><a href="04_waybills.html">Waybills</a></li></ul></nav></header>
+<main id="main">
+
+<h1>Capture waybill</h1>
+<div class="alert alert-error" role="alert"><strong>Error:</strong> The waybill was not saved. Please fix the 3 problems below.
+ <ul><li><a href="#town">Destination town is required</a></li><li><a href="#kg">Parcels over 30 kg are not accepted</a></li><li><a href="#rphone">Recipient phone is required</a></li></ul></div>
+<form action="#" method="get">
+<div class="grid cols-2">
+<div class="card">
+ <h2>Sender and recipient</h2>
+ <div class="field"><label for="customer">Customer <span class="req">*</span></label><select id="customer"><option>C002 Ocean View Books</option></select></div>
+ <div class="field"><label for="rname">Recipient name <span class="req">*</span></label><input id="rname" type="text" value="L. Smith"></div>
+ <div class="field has-error"><label for="rphone">Recipient phone <span class="req">*</span></label><input id="rphone" type="tel" aria-invalid="true" aria-describedby="rphone-e"><p class="error-text" id="rphone-e">Error: Enter the recipient's phone number, for example 031 555 0100.</p></div>
+ <div class="field"><label for="raddr">Delivery address <span class="req">*</span></label><textarea id="raddr">45 Test Avenue, Johannesburg</textarea></div>
+ <div class="field has-error"><label for="town">Destination town <span class="req">*</span></label><input id="town" type="text" aria-invalid="true" aria-describedby="town-e"><p class="error-text" id="town-e">Error: Enter the destination town.</p></div>
+</div>
+<div class="card">
+ <h2>Parcel</h2>
+ <fieldset><span class="legend" id="zone-l">Zone <span class="req">*</span></span><div class="choice" role="radiogroup" aria-labelledby="zone-l"><label><input type="radio" name="zone"> Local</label><label><input type="radio" name="zone"> Regional</label><label><input type="radio" name="zone" checked> National</label></div></fieldset>
+ <fieldset><span class="legend" id="svc-l">Service <span class="req">*</span></span><div class="choice" role="radiogroup" aria-labelledby="svc-l"><label><input type="radio" name="service" checked> Economy</label><label><input type="radio" name="service"> Express (+40%)</label></div></fieldset>
+ <div class="field has-error"><label for="kg">Weight in kg <span class="req">*</span></label><input id="kg" type="number" step="0.1" value="31.5" aria-invalid="true" aria-describedby="kg-e"><p class="error-text" id="kg-e">Error: Parcels over 30 kg are not accepted. Enter a weight of 30 kg or less.</p></div>
+ <fieldset><span class="legend" id="dim-l">Size in cm <span class="req">*</span></span><div class="dims" role="group" aria-labelledby="dim-l"><div><label class="hint" for="len">Length</label><input id="len" type="number" value="60"></div><div><label class="hint" for="wid">Width</label><input id="wid" type="number" value="50"></div><div><label class="hint" for="hei">Height</label><input id="hei" type="number" value="40"></div></div></fieldset>
+ <button class="btn btn-secondary btn-block" type="button">Calculate fee</button>
+</div></div></form>
+</main>
+<footer>Umoya Express Couriers (Pty) Ltd &middot; UmoyaTrack prototype with fictional sample data</footer>
+</body>
+</html>

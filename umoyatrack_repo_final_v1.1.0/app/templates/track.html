@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}
+{% block title %}Track a parcel{% endblock %}
+{% block content %}
+<div class="track-box">
+<h1>Track your parcel</h1>
+<form class="card" method="get" role="search"><div class="field"><label for="wn">Waybill number</label><input id="wn" name="wn" type="search" value="{{ number }}" autocomplete="off"><p class="hint">Example: UMY-000001</p></div><button class="btn btn-block" type="submit">Track</button></form>
+<div aria-live="polite">
+{% if limited %}<div class="alert alert-info" role="status">Too many searches. Please wait a minute and try again.</div>
+{% elif result %}<div class="card"><h2>Waybill {{ result.number }}</h2><p class="track-big">{{ badge(result.status) }}</p>
+{% if result.status == 'RETURNED_TO_SENDER' %}<p>This parcel could not be delivered after two attempts and is being returned to the sender.</p>{% endif %}
+<h2>History</h2><ol class="timeline">{% for h in result.history | reverse %}<li>{{ badge(h.status) }}<span class="when">{{ h.when }}</span></li>{% endfor %}</ol>
+<p class="hint">For your privacy we only show the status of the parcel, never names, phone numbers or addresses.</p></div>
+{% elif searched %}<div class="alert alert-info" role="status"><strong>Not found:</strong> we could not find a parcel with that waybill number. Check the number and try again.</div>{% endif %}
+</div></div>
+{% endblock %}

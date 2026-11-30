@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, csrf, msg %}
+{% block title %}Parcel {{ w.waybill_number }}{% endblock %}
+{% block content %}
+<p><a class="btn btn-secondary" href="{{ url_for('driver.parcels') }}">&larr; My parcels</a></p>
+<h1>{{ w.waybill_number }}</h1>
+<p>{{ badge(w.current_status) }}</p>
+{{ msg(message) }}
+<div class="card"><h2>Deliver to</h2><dl class="kv"><dt>Name</dt><dd>{{ w.recipient_name }}</dd><dt>Address</dt><dd>{{ w.recipient_address }}</dd><dt>Phone</dt><dd><a href="tel:{{ w.recipient_phone | replace(' ', '') }}">{{ w.recipient_phone }}</a></dd><dt>Parcel</dt><dd>{{ '%.1f' % w.actual_kg }} kg</dd></dl></div>
+<div class="card"><h2>Update status</h2>
+{% if actions %}<form method="post" class="actions">{{ csrf() }}
+{% for code, label in actions %}<button class="btn btn-big btn-block {{ 'btn-danger' if code == 'FAILED_ATTEMPT' else ('btn-success' if code == 'DELIVERED' else '') }}" type="submit" name="status" value="{{ code }}">{{ label }}</button>{% endfor %}</form>
+<p class="hint">Only the changes that are allowed for this parcel are shown. After a second failed attempt the parcel returns to the sender automatically.</p>
+{% else %}<p>This parcel has a final status and cannot be changed.</p>{% endif %}</div>
+{% endblock %}

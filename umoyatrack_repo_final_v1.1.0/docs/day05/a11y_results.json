@@ -1,0 +1,338 @@
+{
+ "01_login@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "02_capture@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "02b_capture_errors@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "03_capture_saved@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "04_waybills@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "05_waybill_detail@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "06_driver_parcels@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "07_driver_parcel@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "08_tracking@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "08b_tracking_notfound@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "09_report_status@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "10_report_revenue@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "11_users@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "index@1280": {
+  "scrollW": 1280,
+  "vw": 1280,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "01_login@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "02_capture@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "02b_capture_errors@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "03_capture_saved@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "04_waybills@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "05_waybill_detail@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "06_driver_parcels@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "07_driver_parcel@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "08_tracking@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "08b_tracking_notfound@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "09_report_status@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "10_report_revenue@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "11_users@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ },
+ "index@360": {
+  "scrollW": 360,
+  "vw": 360,
+  "small": 0,
+  "unlabelled": 0,
+  "h1_lang_title_main": [
+   1,
+   "en",
+   true,
+   1
+  ]
+ }
+}

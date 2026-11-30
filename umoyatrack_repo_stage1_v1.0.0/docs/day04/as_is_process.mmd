@@ -1,0 +1,14 @@
+flowchart TD
+    A([Customer asks for a collection]) --> B[Clerk types waybill details into an Excel workbook]
+    B --> C{{Clerk makes up the next waybill number}}
+    C --> D[Driver collects the parcel]
+    D --> E[Driver sends status updates on WhatsApp]
+    E --> F[Clerk or dispatch reads WhatsApp and updates Excel by hand]
+    B --> G[Finance runs the spreadsheet macro to price the waybill]
+    G --> H[Charges copied to the customer bill]
+    I([Customer phones the call centre: where is my parcel?]) --> J[Agent searches the Excel workbook and WhatsApp messages]
+    K[(Shared spreadsheets hold customer and recipient personal data)] -.-> B
+    K -.-> J
+
+    classDef pain fill:#fde8e8,stroke:#c0392b,color:#7b241c;
+    class C,F,G,J,K pain;

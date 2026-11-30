@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | UmoyaTrack</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="bar"><a class="brand" href="index.html">UmoyaTrack</a><div class="who"><a href="01_login.html">Staff login</a></div></div></header>
+<main id="main">
+
+<div class="track-box">
+<h1>Log in</h1>
+<p class="lead">Staff only. Parcel tracking for customers is on the <a href="08_tracking.html">tracking page</a>.</p>
+<div class="card">
+<form action="02_capture.html" method="get" novalidate>
+ <div class="field"><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" required></div>
+ <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+ <button class="btn btn-block" type="submit">Log in</button>
+</form>
+<p class="hint">After 5 wrong passwords the account is locked for 15 minutes.</p>
+</div></div>
+</main>
+<footer>Umoya Express Couriers (Pty) Ltd &middot; UmoyaTrack prototype with fictional sample data</footer>
+</body>
+</html>

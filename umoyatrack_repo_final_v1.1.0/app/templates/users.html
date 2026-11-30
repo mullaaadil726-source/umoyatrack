@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, msg, err %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<h1>Users</h1>
+{{ msg(message) }}
+<table class="data"><caption>System users. Users are deactivated, never deleted, so history stays correct.</caption>
+<thead><tr><th scope="col">Username</th><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Driver</th><th scope="col">Active</th><th scope="col">Actions</th></tr></thead>
+<tbody>{% for u in users %}<tr><td data-label="Username">{{ u.username }}</td><td data-label="Name">{{ u.full_name }}</td><td data-label="Role">{{ u.role }}</td><td data-label="Driver">{{ u.driver_id or '-' }}</td><td data-label="Active">{{ 'Yes' if u.is_active else 'No' }}</td>
+<td data-label="Actions"><form method="post" class="row">{{ csrf() }}<input type="hidden" name="user_id" value="{{ u.user_id }}">
+<label class="hint" for="pw{{ u.user_id }}">New password for {{ u.username }}</label><input id="pw{{ u.user_id }}" name="password" type="password" autocomplete="new-password">
+<button class="btn btn-secondary" name="action" value="reset" type="submit">Reset password</button>
+<button class="btn btn-secondary" name="action" value="{{ 'deactivate' if u.is_active else 'activate' }}" type="submit">{{ 'Deactivate' if u.is_active else 'Activate' }}</button></form></td></tr>{% endfor %}</tbody></table>
+<div class="card" style="margin-top:16px"><h2>Add user</h2>
+<form method="post" novalidate>{{ csrf() }}<input type="hidden" name="action" value="create">
+{% for key, label, kind in (('username','Username','text'),('full_name','Full name','text'),('password','Password (at least 8 characters)','password')) %}
+<div class="field{% if errors.get(key) %} has-error{% endif %}"><label for="{{ key }}">{{ label }}</label><input id="{{ key }}" name="{{ key }}" type="{{ kind }}" value="{{ '' if kind == 'password' else form.get(key, '') }}">{{ err(errors, key) }}</div>{% endfor %}
+<div class="field{% if errors.role %} has-error{% endif %}"><label for="role">Role</label><select id="role" name="role"><option value="">Choose a role</option>{% for r in ('ADMIN','CLERK','DRIVER') %}<option{% if form.get('role') == r %} selected{% endif %}>{{ r }}</option>{% endfor %}</select>{{ err(errors, 'role') }}</div>
+<div class="field{% if errors.driver_id %} has-error{% endif %}"><label for="driver_id">Driver record (drivers only)</label><select id="driver_id" name="driver_id"><option value="">None</option>{% for d in drivers %}<option value="{{ d.driver_id }}">{{ d.driver_id }} {{ d.driver_name }}</option>{% endfor %}</select>{{ err(errors, 'driver_id') }}</div>
+<button class="btn" type="submit">Add user</button></form></div>
+{% endblock %}

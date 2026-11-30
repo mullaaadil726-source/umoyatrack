@@ -1,0 +1,99 @@
+erDiagram
+    customers ||--o{ waybills : "ships"
+    recipients ||--o| waybills : "receives"
+    drivers |o--o{ waybills : "delivers"
+    zones ||--o{ waybills : "zone"
+    services ||--o{ waybills : "service"
+    statuses ||--o{ waybills : "current status"
+    users ||--o{ waybills : "captures"
+    waybills ||--o{ status_history : "has"
+    statuses ||--o{ status_history : "new status"
+    users |o--o{ status_history : "changes"
+    drivers |o--o| users : "login for"
+    users |o--o{ audit_log : "causes"
+
+    customers {
+        text customer_id PK
+        text company_name
+        text contact_person
+        text phone
+        text town
+    }
+    drivers {
+        text driver_id PK
+        text driver_name
+        text vehicle_reg UK
+        int is_active
+    }
+    users {
+        int user_id PK
+        text username UK
+        text password_hash
+        text full_name
+        text role
+        text driver_id FK
+        int is_active
+        int failed_logins
+        text locked_until
+        text created_at
+    }
+    recipients {
+        int recipient_id PK
+        text full_name
+        text phone
+        text address
+        text anonymised_at
+    }
+    waybills {
+        int waybill_id PK
+        text waybill_number UK
+        text customer_id FK
+        int recipient_id FK
+        text driver_id FK
+        text destination_town
+        text zone_code FK
+        text service_code FK
+        real actual_kg
+        real length_cm
+        real width_cm
+        real height_cm
+        text band_code
+        int fee_cents
+        text current_status FK
+        int created_by FK
+        text created_at
+    }
+    status_history {
+        int history_id PK
+        int waybill_id FK
+        text old_status FK
+        text new_status FK
+        int changed_by FK
+        text changed_at
+        text note
+    }
+    statuses {
+        text status_code PK
+        text description
+        int sort_order UK
+        int is_final
+    }
+    zones {
+        text zone_code PK
+        text description
+    }
+    services {
+        text service_code PK
+        text description
+    }
+    audit_log {
+        int log_id PK
+        text event_time
+        int user_id FK
+        text event_type
+        text details
+    }
+    waybill_sequence {
+        text seq_name PK
+        int last_value
+    }

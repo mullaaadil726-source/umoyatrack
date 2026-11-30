@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}
+{% block title %}Status summary{% endblock %}
+{% block content %}
+<h1>Status summary</h1>
+<form class="card" method="get"><div class="row"><div class="field" style="margin:0"><label for="day">Date (YYYY-MM-DD)</label><input id="day" name="day" type="text" value="{{ data.day }}"{% if error %} aria-invalid="true"{% endif %}></div>
+<button class="btn" type="submit">Show</button><button class="btn btn-secondary" type="submit" name="csv" value="1">Download CSV</button></div>
+{% if error %}<p class="error-text">Error: {{ error }}</p>{% endif %}</form>
+{% set mx = (data.rows | map(attribute=1) | max) or 1 %}
+<div class="card"><h2>Parcels in each status</h2>
+{% for code, n in data.rows %}<div class="bar-row"><span class="name">{{ badge(code) }}</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="display:block;width:{{ (100 * n / mx) | round | int }}%"></span></span><span class="count">{{ n }}</span></div>{% endfor %}</div>
+<table class="data"><caption>Same figures as a table</caption><thead><tr><th scope="col">Status</th><th scope="col" class="num">Parcels</th></tr></thead>
+<tbody>{% for code, n in data.rows %}<tr><td data-label="Status">{{ badge(code) }}</td><td class="num" data-label="Parcels">{{ n }}</td></tr>{% endfor %}</tbody>
+<tfoot><tr><th scope="row">Total</th><td class="num" data-label="Parcels"><strong>{{ data.total }}</strong></td></tr></tfoot></table>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, msg, err %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+<h1>Customers</h1>
+{{ msg(message) }}
+<table class="data"><caption>Customer list. Edit a row and press Save.</caption>
+<thead><tr><th scope="col">ID</th><th scope="col">Company</th><th scope="col">Contact</th><th scope="col">Phone</th><th scope="col">Town</th><th scope="col">Save</th></tr></thead>
+<tbody>{% for c in customers %}<tr><td data-label="ID">{{ c.customer_id }}</td>
+<td colspan="5" data-label="Edit"><form method="post" class="row">{{ csrf() }}<input type="hidden" name="action" value="edit"><input type="hidden" name="customer_id" value="{{ c.customer_id }}">
+<label class="hint" for="co{{ c.customer_id }}">Company</label><input id="co{{ c.customer_id }}" name="company" value="{{ c.company_name }}">
+<label class="hint" for="ct{{ c.customer_id }}">Contact</label><input id="ct{{ c.customer_id }}" name="contact" value="{{ c.contact_person }}">
+<label class="hint" for="ph{{ c.customer_id }}">Phone</label><input id="ph{{ c.customer_id }}" name="phone" value="{{ c.phone }}">
+<label class="hint" for="tw{{ c.customer_id }}">Town</label><input id="tw{{ c.customer_id }}" name="town" value="{{ c.town }}">
+<button class="btn btn-secondary" type="submit">Save {{ c.customer_id }}</button></form></td></tr>{% endfor %}</tbody></table>
+<div class="card" style="margin-top:16px"><h2>Add customer</h2>
+<form method="post" novalidate>{{ csrf() }}<input type="hidden" name="action" value="add">
+{% for key, label in (('company','Company name'),('contact','Contact person'),('phone','Phone'),('town','Town')) %}
+<div class="field{% if errors.get(key) %} has-error{% endif %}"><label for="new_{{ key }}">{{ label }}</label><input id="new_{{ key }}" name="{{ key }}" value="{{ form.get(key, '') if form.get('action') == 'add' else '' }}">{{ err(errors, key) }}</div>{% endfor %}
+<button class="btn" type="submit">Add customer</button></form></div>
+{% endblock %}

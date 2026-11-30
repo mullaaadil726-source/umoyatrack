@@ -1,0 +1,146 @@
+test_actual_weight_wins_when_larger (tests.test_fees.ChargeableWeightTests.test_actual_weight_wins_when_larger) ... ok
+test_big_light_parcel_moves_up_a_band (tests.test_fees.ChargeableWeightTests.test_big_light_parcel_moves_up_a_band) ... ok
+test_over_30_chargeable_is_refused (tests.test_fees.ChargeableWeightTests.test_over_30_chargeable_is_refused) ... ok
+test_samples_with_dimensions (tests.test_fees.ChargeableWeightTests.test_samples_with_dimensions) ... ok
+test_volumetric_weight (tests.test_fees.ChargeableWeightTests.test_volumetric_weight) ... ok
+test_all_bands_zones_services (tests.test_fees.PolicyTests.test_all_bands_zones_services) ... ok
+test_band_limits_are_inclusive (tests.test_fees.PolicyTests.test_band_limits_are_inclusive) ... ok
+test_over_30kg_is_refused (tests.test_fees.PolicyTests.test_over_30kg_is_refused) ... ok
+test_rounds_to_the_cent (tests.test_fees.PolicyTests.test_rounds_to_the_cent) ... ok
+test_vat_added_once (tests.test_fees.PolicyTests.test_vat_added_once) ... ok
+test_worked_example_from_policy (tests.test_fees.PolicyTests.test_worked_example_from_policy) ... ok
+test_samples (tests.test_fees.SampleActualWeightTests.test_samples) ... ok
+test_cutoff (tests.test_retention.RetentionTests.test_cutoff) ... ok
+test_old_recipient_is_anonymised_and_waybill_kept (tests.test_retention.RetentionTests.test_old_recipient_is_anonymised_and_waybill_kept) ... ok
+test_recent_recipient_is_untouched (tests.test_retention.RetentionTests.test_recent_recipient_is_untouched) ... ok
+test_second_run_changes_nothing_and_is_logged (tests.test_retention.RetentionTests.test_second_run_changes_nothing_and_is_logged) ... /usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786155fc40>
+  code = compile(module, "<werkzeug routing>", "exec")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786135ec50>
+  code = compile(module, "<werkzeug routing>", "exec")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_check_new_password_rejects_short (tests.test_services.AuthServiceTests.test_check_new_password_rejects_short) ... ok
+test_hash_password_is_salted (tests.test_services.AuthServiceTests.test_hash_password_is_salted) ... ok
+test_lock_after_five_failures (tests.test_services.AuthServiceTests.test_lock_after_five_failures) ... /usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786135f010>
+  code = compile(module, "<werkzeug routing>", "exec")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_lock_expires (tests.test_services.AuthServiceTests.test_lock_expires) ... ok
+test_login_success_and_failure (tests.test_services.AuthServiceTests.test_login_success_and_failure) ... ok
+test_unset_password_cannot_log_in (tests.test_services.AuthServiceTests.test_unset_password_cannot_log_in) ... /usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786135ed40>
+  code = compile(module, "<werkzeug routing>", "exec")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_add_and_edit_customer (tests.test_services.CustomerAndReportDateTests.test_add_and_edit_customer) ... ok
+test_status_summary_as_of_date (tests.test_services.CustomerAndReportDateTests.test_status_summary_as_of_date) ... ok
+test_quote_reports_module_failure (tests.test_services.FeeAdapterTests.test_quote_reports_module_failure) ... ok
+test_quote_returns_cents (tests.test_services.FeeAdapterTests.test_quote_returns_cents) ... ok
+test_revenue_csv (tests.test_services.ReportServiceTests.test_revenue_csv) ... /usr/local/lib/python3.13/ast.py:295: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786135f010>
+  yield item
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/ast.py:295: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786135ff10>
+  yield item
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/ast.py:295: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786141a2f0>
+  yield item
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_revenue_rejects_bad_month (tests.test_services.ReportServiceTests.test_revenue_rejects_bad_month) ... ok
+test_revenue_total_matches_seed (tests.test_services.ReportServiceTests.test_revenue_total_matches_seed) ... ok
+test_status_summary (tests.test_services.ReportServiceTests.test_status_summary) ... <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7861418f40>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786141a2f0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786155f970>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_allowed_next (tests.test_services.StatusServiceTests.test_allowed_next) ... ok
+test_backwards_and_skipping_refused (tests.test_services.StatusServiceTests.test_backwards_and_skipping_refused) ... ok
+test_clerk_cannot_change_status (tests.test_services.StatusServiceTests.test_clerk_cannot_change_status) ... ok
+test_forward_change_and_final (tests.test_services.StatusServiceTests.test_forward_change_and_final) ... /usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786155f970>
+  code = compile(module, "<werkzeug routing>", "exec")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7861418f40>
+  code = compile(module, "<werkzeug routing>", "exec")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_other_drivers_parcel_refused (tests.test_services.StatusServiceTests.test_other_drivers_parcel_refused) ... ok
+test_two_failed_attempts_return_to_sender (tests.test_services.StatusServiceTests.test_two_failed_attempts_return_to_sender) ... ok
+test_look_up_has_no_personal_data (tests.test_services.TrackingServiceTests.test_look_up_has_no_personal_data) ... /usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:770: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786155f970>
+  _convert(elem) if is_dynamic else ast.Constant(elem)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:770: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786141a2f0>
+  _convert(elem) if is_dynamic else ast.Constant(elem)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:770: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786135dd50>
+  _convert(elem) if is_dynamic else ast.Constant(elem)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_look_up_known_and_unknown (tests.test_services.TrackingServiceTests.test_look_up_known_and_unknown) ... ok
+test_rate_limit (tests.test_services.TrackingServiceTests.test_rate_limit) ... ok
+test_create_user_and_duplicate (tests.test_services.UserServiceTests.test_create_user_and_duplicate) ... <werkzeug routing>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786155fc40>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<werkzeug routing>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786155f4c0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<werkzeug routing>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786141a2f0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_driver_needs_driver_record (tests.test_services.UserServiceTests.test_driver_needs_driver_record) ... ok
+test_reset_password_and_deactivate (tests.test_services.UserServiceTests.test_reset_password_and_deactivate) ... ok
+test_assign_driver (tests.test_services.WaybillServiceTests.test_assign_driver) ... /usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:773: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786155f970>
+  parts = parts or [ast.Constant("")]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:773: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786141a2f0>
+  parts = parts or [ast.Constant("")]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:773: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786135ee30>
+  parts = parts or [ast.Constant("")]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_create_waybill_numbers_are_unique_and_sequential (tests.test_services.WaybillServiceTests.test_create_waybill_numbers_are_unique_and_sequential) ... ok
+test_create_waybill_rolls_back_on_error (tests.test_services.WaybillServiceTests.test_create_waybill_rolls_back_on_error) ... ok
+test_preview_fee (tests.test_services.WaybillServiceTests.test_preview_fee) ... <string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786135fc40>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<string>:2: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786135ee30>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_validate_accepts_good_form (tests.test_services.WaybillServiceTests.test_validate_accepts_good_form) ... ok
+test_validate_collects_errors (tests.test_services.WaybillServiceTests.test_validate_collects_errors) ... ok
+test_validate_refuses_over_30kg (tests.test_services.WaybillServiceTests.test_validate_refuses_over_30kg) ... /usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786141a2f0>
+  code = compile(module, "<werkzeug routing>", "exec")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:836: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786135ee30>
+  code = compile(module, "<werkzeug routing>", "exec")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_csrf_required (tests.test_web.AccessTests.test_csrf_required) ... ok
+test_driver_cannot_use_staff_pages (tests.test_web.AccessTests.test_driver_cannot_use_staff_pages) ... /usr/local/lib/python3.13/ast.py:279: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f786135fc40>
+  yield field, getattr(node, field)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_driver_sees_only_own_parcels (tests.test_web.AccessTests.test_driver_sees_only_own_parcels) ... ok
+test_login_bad_password_message_is_generic (tests.test_web.AccessTests.test_login_bad_password_message_is_generic) ... ok
+test_login_required (tests.test_web.AccessTests.test_login_required) ... ok
+test_logout (tests.test_web.AccessTests.test_logout) ... ok
+test_tracking_is_public (tests.test_web.AccessTests.test_tracking_is_public) ... ok
+test_wrong_role_refused (tests.test_web.AccessTests.test_wrong_role_refused) ... ok
+test_clerk_cannot_open_customers (tests.test_web.ExtraPageTests.test_clerk_cannot_open_customers) ... ok
+test_print_confirmation_and_customers_page (tests.test_web.ExtraPageTests.test_print_confirmation_and_customers_page) ... ok
+test_status_csv_and_bad_date (tests.test_web.ExtraPageTests.test_status_csv_and_bad_date) ... ok
+test_admin_reports (tests.test_web.FlowTests.test_admin_reports) ... ok
+test_assign_and_driver_delivers (tests.test_web.FlowTests.test_assign_and_driver_delivers) ... ok
+test_capture_flow (tests.test_web.FlowTests.test_capture_flow) ... ok
+test_capture_shows_errors (tests.test_web.FlowTests.test_capture_shows_errors) ... ok
+test_html_is_escaped (tests.test_web.FlowTests.test_html_is_escaped) ... ok
+test_public_tracking_hides_personal_data (tests.test_web.FlowTests.test_public_tracking_hides_personal_data) ... ok
+test_sql_injection_text_is_harmless (tests.test_web.FlowTests.test_sql_injection_text_is_harmless) ... /root/.local/lib/python3.13/site-packages/jinja2/nodes.py:165: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7861ef3c40>
+  yield name, getattr(self, name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_tracking_unknown (tests.test_web.FlowTests.test_tracking_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 68 tests in 7.428s
+
+OK

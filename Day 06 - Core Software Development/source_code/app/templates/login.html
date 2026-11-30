@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="track-box">
+<h1>Log in</h1>
+<p class="lead">Staff only. Customers can use the <a href="{{ url_for('tracking.track') }}">tracking page</a>.</p>
+{% if error %}<div class="alert alert-error" role="alert"><strong>Error:</strong> {{ error }}</div>{% endif %}
+<div class="card">
+<form method="post" novalidate>{{ csrf() }}
+<div class="field"><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" required></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+<button class="btn btn-block" type="submit">Log in</button>
+</form>
+<p class="hint">After 5 wrong passwords the account is locked for 15 minutes.</p>
+</div></div>
+{% endblock %}

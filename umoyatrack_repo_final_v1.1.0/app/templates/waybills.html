@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}
+{% block title %}Waybills{% endblock %}
+{% block content %}
+<h1>Waybills</h1>
+<form class="card" method="get" role="search" aria-label="Search waybills"><div class="grid cols-2">
+<div class="field"><label for="number">Waybill number</label><input id="number" name="number" type="search" value="{{ args.number }}" placeholder="UMY-000001"></div>
+<div class="field"><label for="customer">Customer</label><select id="customer" name="customer"><option value="">All customers</option>{% for c in customers %}<option value="{{ c.customer_id }}"{% if args.customer == c.customer_id %} selected{% endif %}>{{ c.customer_id }} {{ c.company_name }}</option>{% endfor %}</select></div>
+<div class="field"><label for="status">Status</label><select id="status" name="status"><option value="">All statuses</option>{% for s in statuses %}<option{% if args.status == s.status_code %} selected{% endif %}>{{ s.status_code }}</option>{% endfor %}</select></div>
+<div class="field"><label for="month">Captured in month (YYYY-MM)</label><input id="month" name="month" type="text" value="{{ args.month }}"></div>
+</div><button class="btn btn-block" type="submit">Search</button></form>
+<p aria-live="polite"><strong>{{ rows | length }}</strong> waybills found.</p>
+<table class="data"><caption class="muted">Waybills</caption>
+<thead><tr><th scope="col">Waybill</th><th scope="col">Customer</th><th scope="col">Destination</th><th scope="col">Service</th><th scope="col" class="num">Weight</th><th scope="col" class="num">Fee</th><th scope="col">Status</th></tr></thead>
+<tbody>{% for r in rows %}<tr><td data-label="Waybill"><a href="{{ url_for('waybills.detail', number=r.waybill_number) }}">{{ r.waybill_number }}</a></td><td data-label="Customer">{{ r.company_name }}</td><td data-label="Destination">{{ r.destination_town }}</td><td data-label="Service">{{ r.zone_code.title() }} {{ r.service_code.title() }}</td><td class="num" data-label="Weight">{{ '%.1f' % r.actual_kg }} kg</td><td class="num" data-label="Fee">{{ r.fee_cents | money }}</td><td data-label="Status">{{ badge(r.current_status) }}</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

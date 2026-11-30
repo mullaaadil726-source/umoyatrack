@@ -1,0 +1,6 @@
+{% macro badge(s) %}<span class="badge st-{{ s }}">{{ s }}</span>{% endmacro %}
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro msg(m) %}{% if m %}
+<div class="alert alert-{{ m[0] if m[0] != 'ok' else 'ok' }}" role="{{ 'alert' if m[0] == 'error' else 'status' }}">{{ m[1] }}</div>
+{% endif %}{% endmacro %}
+{% macro err(errors, key) %}{% if errors.get(key) %}<p class="error-text" id="{{ key }}-e">Error: {{ errors[key] }}</p>{% endif %}{% endmacro %}

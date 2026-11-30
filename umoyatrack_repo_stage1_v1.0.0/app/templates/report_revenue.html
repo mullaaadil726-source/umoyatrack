@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Revenue per customer{% endblock %}
+{% block content %}
+<h1>Revenue per customer</h1>
+<form class="card" method="get"><div class="row"><div class="field" style="margin:0"><label for="month">Month (YYYY-MM)</label><input id="month" name="month" type="text" value="{{ month }}"{% if error %} aria-invalid="true"{% endif %}></div>
+<button class="btn" type="submit">Show</button>{% if data %}<button class="btn btn-secondary" type="submit" name="csv" value="1">Download CSV</button>{% endif %}</div>
+{% if error %}<p class="error-text">Error: {{ error }}</p>{% endif %}</form>
+{% if data %}
+<table class="data"><caption>Revenue for {{ month }} (fees include VAT)</caption><thead><tr><th scope="col">Customer</th><th scope="col" class="num">Waybills</th><th scope="col" class="num">Revenue</th></tr></thead>
+<tbody>{% for r in data.rows %}<tr><td data-label="Customer">{{ r.customer_id }} {{ r.company_name }}</td><td class="num" data-label="Waybills">{{ r.waybill_count }}</td><td class="num" data-label="Revenue">{{ r.revenue_cents | money }}</td></tr>{% else %}<tr><td colspan="3">No waybills in this month.</td></tr>{% endfor %}</tbody>
+<tfoot><tr><th scope="row">Total</th><td class="num" data-label="Waybills"><strong>{{ data.count }}</strong></td><td class="num" data-label="Revenue"><strong>{{ data.total_cents | money }}</strong></td></tr></tfoot></table>
+{% endif %}
+{% endblock %}

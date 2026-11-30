@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, csrf, msg %}
+{% block title %}Waybill {{ w.waybill_number }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('waybills.listing') }}">&larr; Back to waybills</a></p>
+<h1>Waybill {{ w.waybill_number }} {{ badge(w.current_status) }}</h1>
+{{ msg(message) }}
+<div class="grid cols-2">
+<div class="card"><h2>Parcel</h2><dl class="kv"><dt>Customer</dt><dd>{{ w.company_name }}</dd><dt>Destination</dt><dd>{{ w.destination_town }}</dd><dt>Zone and service</dt><dd>{{ w.zone_code.title() }}, {{ w.service_code.title() }}</dd><dt>Weight</dt><dd>{{ '%.1f' % w.actual_kg }} kg ({{ '%.0f' % w.length_cm }} x {{ '%.0f' % w.width_cm }} x {{ '%.0f' % w.height_cm }} cm)</dd><dt>Weight band</dt><dd>{{ w.band_code or 'not recorded' }}</dd><dt>Fee (incl. VAT)</dt><dd><strong>{{ w.fee_cents | money }}</strong></dd><dt>Captured</dt><dd>{{ w.created_at[:16] }}</dd></dl></div>
+<div class="card"><h2>Recipient</h2><dl class="kv"><dt>Name</dt><dd>{{ w.recipient_name }}</dd><dt>Phone</dt><dd>{{ w.recipient_phone }}</dd><dt>Address</dt><dd>{{ w.recipient_address }}</dd></dl>
+<h2>Driver</h2><p>Assigned to: <strong>{{ w.driver_id or 'nobody yet' }} {{ w.driver_name or '' }}</strong></p>
+{% if final %}<div class="alert alert-info"><strong>Final status:</strong> this parcel can no longer be changed.</div>
+{% else %}<form method="post">{{ csrf() }}<div class="field"><label for="driver_id">Assign driver</label><select id="driver_id" name="driver_id">{% for d in drivers %}<option value="{{ d.driver_id }}"{% if d.driver_id == w.driver_id %} selected{% endif %}>{{ d.driver_id }} {{ d.driver_name }}</option>{% endfor %}</select></div><button class="btn" type="submit">Save driver</button></form>{% endif %}
+</div></div>
+<table class="data"><caption>Status history</caption><thead><tr><th scope="col">When</th><th scope="col">From</th><th scope="col">To</th><th scope="col">By</th></tr></thead>
+<tbody>{% for h in history %}<tr><td data-label="When">{{ h.changed_at[:16] }}</td><td data-label="From">{{ h.old_status or '-' }}</td><td data-label="To">{{ badge(h.new_status) }}</td><td data-label="By">{{ h.who }}</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

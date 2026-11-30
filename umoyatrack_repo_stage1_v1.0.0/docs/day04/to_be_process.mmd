@@ -1,0 +1,24 @@
+flowchart TD
+    A([Customer asks for a collection]) --> B[Clerk logs in and captures the waybill]
+    B --> C[System validates the input]
+    C --> D{Weight 30 kg or less and all fields valid?}
+    D -- No --> B2[System shows what to fix, or refuses the parcel over 30 kg] --> B
+    D -- Yes --> E[System generates a unique waybill number and calculates the fee]
+    E --> F[Clerk checks the fee, saves and gives the waybill number to the customer]
+    F --> G[Clerk or dispatch assigns a driver]
+    G --> H[Driver sees only own parcels on a phone and taps COLLECTED, IN_TRANSIT, OUT_FOR_DELIVERY]
+    H --> I{Delivered?}
+    I -- Yes --> J([DELIVERED, final])
+    I -- No --> K[Driver taps FAILED_ATTEMPT]
+    K --> L{Second failed attempt?}
+    L -- No --> H
+    L -- Yes --> M([System sets RETURNED_TO_SENDER, final])
+    E -.-> N[(Every change is saved in the status history)]
+    H -.-> N
+    K -.-> N
+    N --> O[Customer tracks by waybill number: status only, no personal data]
+    N --> P[Operations manager sees the morning status summary]
+    N --> Q[Finance sees revenue per customer each month]
+
+    classDef good fill:#e8f6ee,stroke:#1e8449,color:#145a32;
+    class E,H,K,O,P,Q good;

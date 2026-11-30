@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Confirmation {{ w.waybill_number }}{% endblock %}
+{% block content %}
+<div class="card"><h1>Waybill confirmation {{ w.waybill_number }}</h1>
+<dl class="kv"><dt>Customer</dt><dd>{{ w.company_name }}</dd><dt>Recipient town</dt><dd>{{ w.destination_town }}</dd><dt>Service</dt><dd>{{ w.zone_code.title() }}, {{ w.service_code.title() }}</dd><dt>Fee (incl. VAT)</dt><dd><strong>{{ w.fee_cents | money }}</strong></dd><dt>Captured</dt><dd>{{ w.created_at[:16] }}</dd></dl>
+<p>Track this parcel at the UmoyaTrack tracking page with the waybill number above.</p>
+<button class="btn" type="button" onclick="window.print()">Print</button>
+<a class="btn btn-secondary" href="{{ url_for('waybills.saved', number=w.waybill_number) }}">Back</a></div>
+{% endblock %}

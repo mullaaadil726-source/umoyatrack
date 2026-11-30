@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}
+{% block title %}My parcels{% endblock %}
+{% block content %}
+<h1>My parcels</h1>
+<p class="lead">{{ rows | length }} parcels assigned to you. Tap a parcel to update it.</p>
+{% for x in rows %}<a class="parcel-card" href="{{ url_for('driver.parcel', number=x.waybill_number) }}"><div class="row" style="justify-content:space-between"><span class="num">{{ x.waybill_number }}</span>{{ badge(x.current_status) }}</div><div>{{ x.destination_town }}</div><div class="muted">{{ '%.1f' % x.actual_kg }} kg &middot; {{ x.service_code.title() }}</div></a>{% else %}<p>No parcels are assigned to you.</p>{% endfor %}
+{% endblock %}

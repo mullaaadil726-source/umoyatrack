@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Database and backups (UP-04: never commit the database)
+*.db
+*.sqlite
+*.sqlite3
+backups/
+
+# Secrets (UP-03)
+.env
+instance/
+
+# Editor
+.vscode/
+.idea/
+
+# Logs and local data
+logs/
+data/

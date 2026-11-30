@@ -1,0 +1,51 @@
+flowchart LR
+    subgraph CLIENTS["Users and devices (browser only, nothing to install)"]
+        direction TB
+        C1["Clerk and Dispatch PCs<br/>Windows 11, Edge or Chrome"]
+        C2["Driver phones<br/>Android, Chrome, 360 px"]
+        C3["Customers and recipients<br/>any browser, tracking page"]
+        C4["Operations Manager and Finance<br/>reports, Windows 11"]
+    end
+
+    subgraph SERVER["Ubuntu Server 24.04 LTS (Umoya server)"]
+        direction TB
+        NGINX["Reverse proxy with HTTPS (Nginx)<br/>proposed for deployment"]
+        subgraph APP["UmoyaTrack web application (Python 3.10+, Flask 3, served by Gunicorn)"]
+            direction TB
+            PRES["Presentation layer<br/>Flask routes and Jinja templates, responsive CSS<br/>pages: login, waybills, driver, tracking, reports, admin"]
+            SEC["Security: login, roles ADMIN / CLERK / DRIVER,<br/>CSRF tokens, session timeout, input validation"]
+            SERV["Service layer (business rules, one unit test per function)<br/>auth, waybill numbers, fee calculation,<br/>status rules, tracking, reports, retention"]
+            LEG["Finance module fees.py<br/>called unchanged in v1.0.0 (UP-05)"]
+            DAL["Data access layer<br/>parameterised SQL only"]
+        end
+        DB[("SQLite database<br/>data/umoyatrack.db")]
+        LOGS["Application log files<br/>and audit_log table"]
+        BKP["Backups folder<br/>daily copies, integrity checked"]
+        CRON["Scheduled jobs (cron)<br/>backup_db.py, check_db.py, retention routine"]
+    end
+
+    GH["GitHub repository<br/>branches, pull requests,<br/>tagged release v1.0.0 is deployed"]
+    OFF["Off-server copy of backups<br/>(encrypted, assumed)"]
+
+    C1 -->|HTTPS| NGINX
+    C2 -->|HTTPS| NGINX
+    C3 -->|HTTPS| NGINX
+    C4 -->|HTTPS| NGINX
+    NGINX --> PRES
+    PRES --> SEC
+    SEC --> SERV
+    SERV --> LEG
+    SERV --> DAL
+    DAL --> DB
+    SERV -.-> LOGS
+    CRON --> BKP
+    CRON -.-> DB
+    BKP -.-> OFF
+    GH -.-> NGINX
+
+    classDef layer fill:#eaf2fb,stroke:#2f6f9f,color:#1b2a3a;
+    classDef store fill:#e8f6ee,stroke:#1e8449,color:#145a32;
+    classDef ext fill:#f4f4f4,stroke:#777,color:#333;
+    class PRES,SEC,SERV,LEG,DAL layer;
+    class DB,LOGS,BKP store;
+    class GH,OFF,CRON,NGINX ext;

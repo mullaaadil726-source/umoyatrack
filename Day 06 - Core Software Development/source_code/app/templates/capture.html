@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, err %}
+{% block title %}Capture waybill{% endblock %}
+{% block content %}
+<h1>Capture waybill</h1>
+<p class="lead">Fields marked <span class="req">*</span> are required. The waybill number is created automatically when you save.</p>
+{% if errors %}<div class="alert alert-error" role="alert"><strong>Error:</strong> The waybill was not saved. Please fix the problems below.
+<ul>{% for k, v in errors.items() %}<li><a href="#{{ k }}">{{ v }}</a></li>{% endfor %}</ul></div>{% endif %}
+<form method="post" novalidate>{{ csrf() }}
+<div class="grid cols-2">
+<div class="card"><h2>Sender and recipient</h2>
+<div class="field{% if errors.customer_id %} has-error{% endif %}"><label for="customer_id">Customer <span class="req">*</span></label>
+<select id="customer_id" name="customer_id">
+<option value="">Choose a customer</option>
+{% for c in customers %}<option value="{{ c.customer_id }}"{% if form.get('customer_id') == c.customer_id %} selected{% endif %}>{{ c.customer_id }} {{ c.company_name }}</option>{% endfor %}
+</select>{{ err(errors, 'customer_id') }}</div>
+{% for key, label, kind in (('recipient_name','Recipient name','text'),('recipient_phone','Recipient phone','tel'),('town','Destination town','text')) %}
+<div class="field{% if errors.get(key) %} has-error{% endif %}"><label for="{{ key }}">{{ label }} <span class="req">*</span></label>
+<input id="{{ key }}" name="{{ key }}" type="{{ kind }}" value="{{ form.get(key, '') }}"{% if errors.get(key) %} aria-invalid="true" aria-describedby="{{ key }}-e"{% endif %}>{{ err(errors, key) }}</div>
+{% endfor %}
+<div class="field{% if errors.recipient_address %} has-error{% endif %}"><label for="recipient_address">Delivery address <span class="req">*</span></label>
+<textarea id="recipient_address" name="recipient_address"{% if errors.recipient_address %} aria-invalid="true" aria-describedby="recipient_address-e"{% endif %}>{{ form.get('recipient_address', '') }}</textarea>{{ err(errors, 'recipient_address') }}</div>
+</div>
+<div class="card"><h2>Parcel</h2>
+<fieldset><span class="legend" id="zone-l">Zone <span class="req">*</span></span>
+<div class="choice" role="radiogroup" aria-labelledby="zone-l">
+{% for z in ('LOCAL','REGIONAL','NATIONAL') %}<label><input type="radio" name="zone" id="{{ 'zone' if loop.first else 'zone-' ~ z }}" value="{{ z }}"{% if form.get('zone') == z %} checked{% endif %}> {{ z.title() }}</label>{% endfor %}
+</div>{{ err(errors, 'zone') }}
+<p class="hint">Local: within eThekwini. Regional: rest of KwaZulu-Natal. National: outside KwaZulu-Natal.</p></fieldset>
+<fieldset><span class="legend" id="svc-l">Service <span class="req">*</span></span>
+<div class="choice" role="radiogroup" aria-labelledby="svc-l">
+{% for s in ('ECONOMY','EXPRESS') %}<label><input type="radio" name="service" id="{{ 'service' if loop.first else 'service-' ~ s }}" value="{{ s }}"{% if form.get('service') == s %} checked{% endif %}> {{ s.title() }}{% if s == 'EXPRESS' %} (+40%){% endif %}</label>{% endfor %}
+</div>{{ err(errors, 'service') }}</fieldset>
+<div class="field{% if errors.kg %} has-error{% endif %}"><label for="kg">Weight in kg <span class="req">*</span></label>
+<input id="kg" name="kg" type="text" inputmode="decimal" value="{{ form.get('kg', '') }}"{% if errors.kg %} aria-invalid="true" aria-describedby="kg-e"{% endif %}>{{ err(errors, 'kg') }}<p class="hint">Maximum 30 kg.</p></div>
+<fieldset><span class="legend" id="dim-l">Size in cm (length, width, height) <span class="req">*</span></span>
+<div class="dims" role="group" aria-labelledby="dim-l">
+{% for key, label in (('length','Length'),('width','Width'),('height','Height')) %}
+<div><label class="hint" for="{{ key }}">{{ label }}</label><input id="{{ key }}" name="{{ key }}" type="text" inputmode="decimal" value="{{ form.get(key, '') }}"{% if errors.get(key) %} aria-invalid="true" aria-describedby="{{ key }}-e"{% endif %}>{{ err(errors, key) }}</div>
+{% endfor %}</div></fieldset>
+<button class="btn btn-secondary btn-block" type="submit" name="action" value="calculate">Calculate fee</button>
+</div></div>
+{% if fee %}
+<div class="card" aria-live="polite"><h2>Fee (includes 15% VAT)</h2>
+<div class="fee"><div class="line total"><span>Total for {{ fee[2].zone.title() }} {{ fee[2].service.title() }}, {{ fee[2].kg }} kg</span><span>{{ fee[0] | money }}</span></div></div>
+<p class="hint">Check the fee with the customer before saving.</p>
+<div class="row"><button class="btn btn-block" type="submit" name="action" value="save">Save waybill</button>
+<a class="btn btn-secondary btn-block" href="{{ url_for('waybills.listing') }}">Cancel</a></div></div>
+{% else %}
+<div class="card"><p>Press <strong>Calculate fee</strong> to see the fee. You can then save the waybill.</p></div>
+{% endif %}
+</form>
+{% endblock %}
